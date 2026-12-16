@@ -1,0 +1,68 @@
+.pages { display: flex; gap: 4px; }
+.pages a { padding: 8px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); font-size: 14px; }
+.pages a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.filters { padding: 8px 32px 12px; display: flex; flex-direction: column; gap: 10px; }
+.filters #q { flex: 1; min-width: 180px; }
+.facet { display: flex; flex-direction: column; gap: 6px; }
+.facet-row { display: flex; gap: 10px; align-items: flex-start; }
+.facet-name { flex: none; width: 56px; padding-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.facet .chip { padding: 5px 10px; font-size: 12.5px; }
+.chip .n { font-size: 11px; color: var(--muted); }
+.chip.on .n { color: rgba(255,255,255,.7); }
+.chip:disabled { opacity: .35; cursor: default; }
+
+.masonry { column-width: 260px; column-gap: 14px; padding: 8px 32px 48px; }
+.item { break-inside: avoid; margin: 0 0 14px; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--line); cursor: zoom-in; }
+.item .thumb { display: block; width: 100%; height: auto; }
+.item:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.hover {
+  position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+  background: linear-gradient(to top, rgba(12,11,10,.92) 0%, rgba(12,11,10,.78) 55%, rgba(12,11,10,.45) 100%);
+  color: #f4f1ec; opacity: 0; transition: opacity .18s; overflow: hidden;
+}
+.item:hover .hover, .item:focus-visible .hover, .item:focus-within .hover { opacity: 1; }
+@media (hover: none) { .hover { display: none; } }
+.hover .meta { display: flex; gap: 8px; align-items: center; font-size: 12px; flex-wrap: wrap; }
+.hover .meta b { font-family: var(--mono); font-weight: 600; }
+.ptxt { margin: 0; font: 12px/1.5 var(--mono); flex: 1; min-height: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 12; -webkit-box-orient: vertical; }
+.refs small { font-size: 11px; opacity: .75; }
+.refrow { display: flex; gap: 6px; margin-top: 4px; }
+.refrow img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); }
+.tagline { display: flex; flex-wrap: wrap; gap: 4px; }
+.tagline span { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.14); }
+
+.empty { margin: 40px 32px; padding: 40px; border: 1px dashed #cfc8bd; border-radius: var(--radius); text-align: center; background: var(--card); }
+.empty h2 { font: 600 22px/1.2 var(--serif); margin: 0 0 8px; }
+.empty p { max-width: 560px; margin: 6px auto; }
+
+.detail { width: min(1100px, 94vw); max-height: 92vh; border: 0; border-radius: 14px; padding: 0; background: var(--card); color: var(--ink); }
+.detail::backdrop { background: rgba(10,10,10,.6); }
+.detail .close { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--card) !important; }
+.dgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); max-height: 92vh; }
+.dmedia { background: #111; display: grid; place-items: center; min-height: 300px; }
+.dmedia .big { max-width: 100%; max-height: 92vh; display: block; }
+.dinfo { padding: 22px 22px 26px; overflow-y: auto; max-height: 92vh; }
+.dinfo h2 { font: 600 22px/1.2 var(--serif); margin: 0 60px 12px 0; }
+.dinfo h3 { font-size: 12.5px; letter-spacing: .04em; margin: 16px 0 8px; color: var(--muted); }
+.dinfo .head h3 { margin: 0; margin-right: auto; }
+.dinfo .head { margin: 16px 0 8px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 13.5px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.drefs { display: flex; gap: 8px; flex-wrap: wrap; }
+.drefs img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.dtags { display: flex; flex-direction: column; gap: 6px; }
+.dtags > div { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.dtags .facet-name { padding-top: 0; }
+.sm-chip { padding: 4px 10px; font-size: 12.5px; }
+
+@media (max-width: 760px) {
+  .filters, .masonry { padding-left: 16px; padding-right: 16px; }
+  .masonry { column-width: 160px; column-gap: 10px; }
+  .dgrid { grid-template-columns: 1fr; max-height: none; }
+  .detail { overflow-y: auto; }
+  .dinfo { max-height: none; }
+  .facet-row { flex-direction: column; gap: 4px; }
+  .facet-name { padding-top: 0; }
+}

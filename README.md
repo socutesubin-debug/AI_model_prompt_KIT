@@ -15,6 +15,11 @@
 4. 결과가 좋았던 조합은 **🏆 Golden으로 저장**합니다. 저장된 조합에 들어간 선택지에는 ⭐가 붙고 맨 앞으로 올라옵니다.
 5. **실험 로그 초안**을 복사해 `logs/experiment-log.md` 에 붙여 넣습니다.
 
+## 이미지 아카이브 (`archive.html`)
+
+만든 이미지를 그리드로 모아 보는 페이지입니다. 이미지에 마우스를 올리면 사용한 프롬프트와 레퍼런스가 뜨고, 클릭하면 크게 보면서 프롬프트를 복사할 수 있어요.
+프롬프트는 **구도 · 외형 · 스타일 · 조명 · 배경 · 카메라 · 무드 · 모션**으로 자동 분류되어 위쪽 필터로 골라 볼 수 있습니다. 추가 방법은 [ARCHIVE.md](ARCHIVE.md).
+
 ## 기능
 
 | 기능 | 설명 |
@@ -47,8 +52,11 @@
 ## 파일
 
 ```
-index.html      화면
-css/style.css   스타일
+index.html      생성기 화면
+archive.html    이미지 아카이브
+archive/        data.js(아카이브 항목) · images/ · refs/
+js/taxonomy.js  아카이브 자동 분류 사전
+css/            style.css · archive.css
 js/data.js      선택지 · 프리셋 · 충돌 규칙 (여기만 고치면 됨)
 js/app.js       조립 · 검사 · 저장 로직
 ```
