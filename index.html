@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Model Prompt KIT · 체크리스트 프롬프트 생성기</title>
+  <meta name="claude:search" content="체크리스트를 누르면 AI 실사 화보 모델용 이미지·영상 프롬프트가 실시간으로 조립되는 생성기. 단계(마스터, 캐릭터 시트, 화보, 영상)를 고르고 외형·스타일 옵션을 칩으로 선택하면 프롬프트, 권장 설정, 충돌 경고, 체크리스트 결과가 오른쪽에 나온다. Prompt builder, checklist prompt generator.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/archive.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>AI Model Prompt KIT</h1>
+      <p class="sub">체크리스트를 고르면 Higgsfield용 실사 화보 프롬프트가 바로 조립됩니다 · <span id="ver"></span></p>
+    </div>
+    <div class="lib">
+      <nav class="pages" aria-label="페이지"><a href="index.html" aria-current="page">생성기</a><a href="archive.html">아카이브</a></nav>
+      <button id="export" class="ghost sm">라이브러리 내보내기</button>
+      <label class="ghost sm file">불러오기<input id="import" type="file" accept="application/json"></label>
+    </div>
+  </header>
+
+  <nav id="steps" class="steps" role="tablist" aria-label="단계"></nav>
+
+  <main class="grid">
+    <section class="left">
+      <div id="model" class="card model"></div>
+      <div class="legend">
+        <span><b class="def">기본</b> 키트 기본값</span>
+        <span>⭐ Golden 채택 (많을수록 앞으로)</span>
+        <span><b class="risky-dot"></b> 리얼리즘 위반 위험</span>
+        <button id="reset" class="ghost sm">이 Step 초기화</button>
+      </div>
+      <div id="cats"></div>
+    </section>
+
+    <aside class="right">
+      <div class="card out">
+        <div class="head">
+          <h2>프롬프트</h2>
+          <span id="wordcount" class="muted"></span>
+          <button id="copyPrompt" class="sm">복사</button>
+          <button id="copyAll" class="sm ghost">설정까지 복사</button>
+        </div>
+        <pre id="prompt" class="prompt"></pre>
+        <div id="warnings" class="warnings" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="head"><h2>Higgsfield 설정</h2><button id="copyHf" class="sm ghost">복사</button></div>
+        <div id="settings" class="settings"></div>
+        <pre id="hf" class="hf"></pre>
+      </div>
+
+      <div class="card">
+        <div class="head"><h2>체크리스트 결과</h2></div>
+        <ul id="checks" class="checks"></ul>
+      </div>
+
+      <div class="card">
+        <div class="head"><h2>Golden 레시피</h2></div>
+        <div id="golden"></div>
+      </div>
+
+      <details class="card">
+        <summary class="head"><h2>실험 로그 초안</h2><button id="copyLog" class="sm ghost">복사</button></summary>
+        <p class="note">experiment-log.md 에 붙여 넣는 형식이에요. 첫 줄은 요약 인덱스, 아래는 상세 기록입니다.</p>
+        <pre id="log" class="log"></pre>
+      </details>
+    </aside>
+  </main>
+
+  <button id="fabCopy" class="fab sm">프롬프트 복사</button>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

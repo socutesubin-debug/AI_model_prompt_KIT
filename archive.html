@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Model Prompt KIT · 이미지 아카이브</title>
+  <meta name="claude:search" content="AI 실사 화보 모델 결과물을 모아 두는 이미지 아카이브. 이미지가 그리드로 펼쳐지고, 마우스를 올리면 사용한 프롬프트와 첨부한 레퍼런스가 뜬다. 조명, 외형, 스타일, 구도 등 카테고리로 자동 분류되어 필터로 골라 볼 수 있다. Image gallery, prompt archive, lookbook.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/archive.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Archive</h1>
+      <p class="sub">프롬프트로 만든 결과물 모음 · 마우스를 올리면 프롬프트와 레퍼런스가 보여요</p>
+    </div>
+    <nav class="pages" aria-label="페이지">
+      <a href="index.html">생성기</a>
+      <a href="archive.html" aria-current="page">아카이브</a>
+    </nav>
+  </header>
+
+  <section class="filters" aria-label="필터">
+    <div class="row">
+      <input id="q" type="search" placeholder="프롬프트·메모 검색" aria-label="검색">
+      <select id="stepF" aria-label="Step">
+        <option value="">모든 Step</option>
+        <option value="1">1 마스터</option><option value="2">2 시트</option><option value="3">3 화보</option><option value="4">4 영상</option>
+      </select>
+      <select id="verdictF" aria-label="판정">
+        <option value="">모든 판정</option>
+        <option value="🏆">🏆 Golden</option><option value="✅">✅ 통과</option><option value="⚠️">⚠️ 부분</option><option value="❌">❌ 실패</option><option value="⏳">⏳ 대기</option>
+      </select>
+      <button id="clear" class="ghost sm">필터 초기화</button>
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="cats" class="facet"></div>
+  </section>
+
+  <main id="grid" class="masonry"></main>
+  <div id="empty" class="empty" hidden></div>
+
+  <dialog id="detail" class="detail" aria-label="상세 보기"></dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/taxonomy.js"></script>
+  <script src="archive/data.js"></script>
+  <script src="js/archive.js"></script>
+</body>
+</html>
